@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 """Compose the illustrated front page for make.fun's news-image-20261203.
 
-Version 2 of the entry: "THE WORLD IN ONE DAY — Thursday 3 December 2026".
-(The v3 pass widened the briefs to 29 stories in all, repainted the
-Senate-hearing scene brighter in the same locked style, and deepened
-the painted map's colour so it holds its own beside the scenes.)
+The current entry image (v2 onward): "THE WORLD IN ONE DAY — Thursday
+3 December 2026". Later passes on this same compositor: v3 widened the
+briefs to 29 stories in all, repainted the Senate-hearing scene
+brighter in the same locked style, and deepened the painted map's
+colour so it holds its own beside the scenes; v4 raised the masthead
+title 10 px so its glyphs clear the date band by 9 px.
 Thirteen scenes of that day were painted with an image generator in one
 locked style (rich painterly editorial illustration, warm light from the
 upper right, deep teal and ink shadows, amber and crimson accents) and are
@@ -51,6 +53,10 @@ def font(path, size):
 
 
 def art_file(stem):
+    # Exactly one live .webp exists per stem. Retired paintings are
+    # renamed to *.webp.v2bak so this glob skips them; if a second live
+    # .webp ever appears, hits[0] would silently pick the
+    # alphabetically first — check before adding one.
     hits = sorted(glob.glob(
         str(ART / f"media-generation-{stem.replace('_', '-')}-*.webp")))
     if not hits:
@@ -259,8 +265,8 @@ def compose():
     title = "THE WORLD IN ONE DAY"
     ft = font(SERIF_B, 43)
     tw = d.textlength(title, font=ft)
-    # v4 fix: title raised 10 px (was y=20) so its glyphs end at y=47,
-    # leaving 10 px of clean paper above the date band (top y=58);
+    # v4 fix: title raised 10 px (was y=20) so its glyph ink ends at
+    # row 48, leaving 9 clean rows above the date band (top y=58);
     # side labels raised with it. Nothing below the band moves.
     d.text(((W - tw) / 2, 10), title, font=ft, fill=INK)
     fsub = font(SANS, 9.5)
@@ -341,6 +347,8 @@ def compose():
     d.text((498, 794), "ALSO ON THURSDAY", font=fsec, fill=INK)
     map_img = Image.open(art_file("map_world")).convert("RGB")
     mw, mh = 472, 208
+    # crop window of the 1792x1344 source painting: full width, the
+    # horizontal band carrying the continents (rows 121..911)
     crop = map_img.crop((0, 121, 1792, 911)).resize((mw, mh), Image.LANCZOS)
     # deepen the painted map so it holds its own beside the scenes
     crop = ImageEnhance.Color(crop).enhance(1.22)
@@ -363,7 +371,6 @@ def compose():
         cy = 812 + (i // 2) * 20
         d.text((cx, cy), tag + " — ", font=fbb, fill=CRIMSON)
         lead_w = d.textlength(tag + " — ", font=fbb)
-        lines = wrap(d, body, fb, 250 - 4)
         # first line continues after the tag
         first = ""
         rest = body
