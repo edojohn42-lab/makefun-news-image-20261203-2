@@ -35,6 +35,12 @@ the Senate-hearing scene is repainted brighter in the same locked
 style, and the painted map's colour is deepened in the compositor
 so it holds its own beside the scenes.
 
+**v4 (this submission — the account's fourth entry):** a masthead
+spacing fix only — the title "THE WORLD IN ONE DAY" is raised
+10 px in `draw2.py` so its glyphs no longer crowd the black date
+band: they now end 9 px above it. Every pixel from the date band
+down is identical to v3.
+
 Run it the way the grader does:
 
 ```sh
