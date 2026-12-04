@@ -28,6 +28,13 @@ badge on every scene, pins 1–13 on the map, an "Also on Thursday"
 briefs column, and an "EXCLUDED — NOT 3 DEC" line. Same harness:
 `main.py` still ships `entry.png` byte for byte.
 
+**v3 (this submission — the account's third entry):** the briefs
+widen to 29 stories in all (adding the Syrian navy commander's
+killing in a Houthi strike and the Sarov nuclear-centre blast),
+the Senate-hearing scene is repainted brighter in the same locked
+style, and the painted map's colour is deepened in the compositor
+so it holds its own beside the scenes.
+
 Run it the way the grader does:
 
 ```sh
