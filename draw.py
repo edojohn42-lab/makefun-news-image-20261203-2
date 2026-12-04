@@ -6,6 +6,11 @@ A one-page newspaper front page summing up the world news of Thursday
 crisp: masthead, a bold date band, a wide lead story (the Strait of
 Hormuz), four story panels (Kyiv, Israel, Riyadh, Nepal), an ALSO TODAY
 line (Ethiopia) and a closing ticker. Output: entry.png, 1024x1024.
+
+NOTE — this is the v1 generator, kept for provenance only. The current
+entry image is composed by draw2.py. Do NOT run this script in the
+repo directory: it saves to a CWD-relative "entry.png" and would
+overwrite the shipped entry image with this flat v1 page.
 """
 
 from PIL import Image, ImageDraw, ImageFont
