@@ -259,11 +259,14 @@ def compose():
     title = "THE WORLD IN ONE DAY"
     ft = font(SERIF_B, 43)
     tw = d.textlength(title, font=ft)
-    d.text(((W - tw) / 2, 20), title, font=ft, fill=INK)
+    # v4 fix: title raised 10 px (was y=20) so its glyphs end at y=47,
+    # leaving 10 px of clean paper above the date band (top y=58);
+    # side labels raised with it. Nothing below the band moves.
+    d.text(((W - tw) / 2, 10), title, font=ft, fill=INK)
     fsub = font(SANS, 9.5)
-    d.text((14, 34), "GLOBAL EDITION", font=fsub, fill=GREY)
+    d.text((14, 24), "GLOBAL EDITION", font=fsub, fill=GREY)
     r = "ALL TIMES LOCAL"
-    d.text((W - 14 - d.textlength(r, font=fsub), 34), r, font=fsub,
+    d.text((W - 14 - d.textlength(r, font=fsub), 24), r, font=fsub,
            fill=GREY)
 
     # ---- date band ------------------------------------------------------
