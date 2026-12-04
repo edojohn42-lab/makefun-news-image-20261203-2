@@ -2,6 +2,9 @@
 """Compose the illustrated front page for make.fun's news-image-20261203.
 
 Version 2 of the entry: "THE WORLD IN ONE DAY — Thursday 3 December 2026".
+(The v3 pass widened the briefs to 29 stories in all, repainted the
+Senate-hearing scene brighter in the same locked style, and deepened
+the painted map's colour so it holds its own beside the scenes.)
 Thirteen scenes of that day were painted with an image generator in one
 locked style (rich painterly editorial illustration, warm light from the
 upper right, deep teal and ink shadows, amber and crimson accents) and are
@@ -20,7 +23,7 @@ at least two outlets before use; the source lines name them.
 import glob
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw, ImageEnhance, ImageFont
 
 HERE = Path(__file__).resolve().parent
 ART = HERE.parent / "art"
@@ -205,6 +208,8 @@ BRIEFS = [
     ("FIJI", "Fiji declares a disaster as El Niño drought grips the South Pacific. (Le Monde)"),
     ("NVIDIA", "Senate panel authorises a subpoena for Commerce Secretary Lutnick. (USA Today)"),
     ("EBOLA", "Congo's deadliest-ever Ebola outbreak hampers aid work in the east. (OCHA)"),
+    ("SYRIA", "A Houthi strike killed Syria's navy commander and three officers at a Saudi base. (AP · Reuters)"),
+    ("RUSSIA", "Blast and fire at the Sarov nuclear centre killed five workers at a non-nuclear site. (RIA Novosti · Interfax)"),
 ]
 
 # pin positions as fractions of the cropped map (see compose()): num -> (fx, fy)
@@ -265,7 +270,7 @@ def compose():
     d.rectangle([0, 58, W, 90], fill=INK)
     fdate = font(SANS_B, 19)
     d.text((14, 64), "THURSDAY · 3 DECEMBER 2026", font=fdate, fill=WHITE)
-    r = "13 SCENES · 27 STORIES · EVERY STORY SOURCED TWICE"
+    r = "13 SCENES · 29 STORIES · EVERY STORY SOURCED TWICE"
     fr = font(SANS_B, 11.5)
     d.text((W - 14 - d.textlength(r, font=fr), 68), r, font=fr,
            fill=(232, 190, 92))
@@ -334,6 +339,9 @@ def compose():
     map_img = Image.open(art_file("map_world")).convert("RGB")
     mw, mh = 472, 208
     crop = map_img.crop((0, 121, 1792, 911)).resize((mw, mh), Image.LANCZOS)
+    # deepen the painted map so it holds its own beside the scenes
+    crop = ImageEnhance.Color(crop).enhance(1.22)
+    crop = ImageEnhance.Contrast(crop).enhance(1.06)
     base.paste(crop, (14, 810))
     d.rectangle([14, 810, 14 + mw, 810 + mh], outline=INK, width=1)
     for num, (fx, fy) in PINS.items():
@@ -349,7 +357,7 @@ def compose():
     cols = [498, 756]
     for i, (tag, body) in enumerate(BRIEFS):
         cx = cols[i % 2]
-        cy = 812 + (i // 2) * 21
+        cy = 812 + (i // 2) * 20
         d.text((cx, cy), tag + " — ", font=fbb, fill=CRIMSON)
         lead_w = d.textlength(tag + " — ", font=fbb)
         lines = wrap(d, body, fb, 250 - 4)
@@ -365,7 +373,7 @@ def compose():
                    fill=INK)
 
     # ---- excluded line ----------------------------------------------------
-    ey = 968
+    ey = 978
     d.line([498, ey - 4, W - 14, ey - 4], fill=(196, 186, 160), width=1)
     ex = ("González's homecoming to Venezuela, the Kyiv embassy strike "
           "and Gaia's star map broke on 4 December — left out, however "
