@@ -16,6 +16,18 @@ in Kyiv, Eisenkot nearing power in Israel, a Houthi missile downed
 over Riyadh, Nepal's flood-missing declared dead, Ethiopia's turn
 to a presidency, and a closing ticker.
 
+**v2 (this submission — the account's second entry):** the front
+page is rebuilt as a painted illustration, "THE WORLD IN ONE DAY".
+`draw2.py` composes fourteen AI-painted panels (thirteen numbered
+scenes plus a world map) — one locked painterly style and palette,
+warm light from the upper right, no text inside the paintings —
+with all typography typeset in PIL around them: 27 stories from
+3 December 2026 only, each cross-checked in at least two outlets,
+a "Thursday in numbers" strip, a CONFIRMED / OFFICIAL / REPORTED
+badge on every scene, pins 1–13 on the map, an "Also on Thursday"
+briefs column, and an "EXCLUDED — NOT 3 DEC" line. Same harness:
+`main.py` still ships `entry.png` byte for byte.
+
 Run it the way the grader does:
 
 ```sh
