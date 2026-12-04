@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Entry program for make.fun's news-image-20261203 contest.
 
-The repository ships the entry image as entry.png (drawn by draw.py);
+The repository ships the entry image as entry.png (composed by
+draw2.py; draw.py is the superseded v1 page, kept for provenance);
 this program copies it to the grader's output path. Standard library
 only, no network. A plain byte copy, so the two grading runs write
 identical bytes.
